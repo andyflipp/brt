@@ -1,0 +1,16 @@
+name: Agent Contract
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  agent-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check agent contract
+        run: python scripts/check_agent_contract.py
